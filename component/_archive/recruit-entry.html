@@ -1,0 +1,108 @@
+<div class="page" data-nav="recruit">
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="パンくずリスト">
+        <ol>
+          <li><a href="#home">ホーム</a></li>
+          <li><a href="#recruit">採用情報</a></li>
+          <li><span aria-current="page">応募・お問い合わせ</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Entry & Contact</p>
+      <h1>応募・お問い合わせ</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">09 — Entry</p>
+      <h2 class="sec-title">応募・お問い合わせ</h2>
+      <p class="draft">
+        <b>仮原稿</b
+        >このフォームはデモで、送信ボタンを押しても入力内容は送られません。公開時は送信先の設定が必要です。
+      </p>
+      <p class="lead" style="margin-bottom: 32px">
+        応募のほか、見学・仕事内容のご相談もお受けします。電話でのお問い合わせは 072-468-0505（代）まで。
+      </p>
+      <form class="form" data-form="entry" novalidate>
+        <fieldset class="field">
+          <legend>応募する職種</legend>
+          <div class="chips">
+            <label class="chip"
+              ><input type="radio" name="job" value="現場施工管理（土木）" /><span
+                >現場施工管理（土木）</span
+              ></label
+            ><label class="chip"
+              ><input type="radio" name="job" value="海上起重・オペレーター" /><span
+                >海上起重・オペレーター</span
+              ></label
+            ><label class="chip"
+              ><input type="radio" name="job" value="測量・設計補助" /><span>測量・設計補助</span></label
+            ><label class="chip"
+              ><input type="radio" name="job" value="事務・経理" /><span>事務・経理</span></label
+            ><label class="chip"
+              ><input type="radio" name="job" value="まだ決めていない" checked /><span
+                >まだ決めていない</span
+              ></label
+            >
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>応募区分</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="新卒" /><span>新卒</span></label
+            ><label class="chip"
+              ><input type="radio" name="type" value="中途" checked /><span>中途</span></label
+            ><label class="chip"
+              ><input type="radio" name="type" value="見学・相談のみ" /><span>見学・相談のみ</span></label
+            >
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="place">希望の勤務地</label>
+          <div class="sel">
+            <select id="place" name="place">
+              <option>どちらでもよい</option>
+              <option>本社（大阪府泉佐野市）</option>
+              <option>神戸支社（神戸市東灘区）</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-name-entry">お名前<span class="req">必須</span></label
+          ><input class="inp" id="f-name-entry" name="name" autocomplete="name" />
+          <p class="err" data-err="name"></p>
+        </div>
+        <div class="field">
+          <label for="f-mail-entry">メールアドレス<span class="req">必須</span></label
+          ><input
+            class="inp"
+            id="f-mail-entry"
+            name="mail"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+          />
+          <p class="err" data-err="mail"></p>
+        </div>
+        <div class="field">
+          <label for="f-tel-entry">電話番号</label
+          ><input class="inp" id="f-tel-entry" name="tel" type="tel" autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="field">
+          <label for="f-msg-entry">ご質問・自己PR</label
+          ><textarea class="inp" id="f-msg-entry" name="msg"></textarea>
+        </div>
+        <div>
+          <label class="check"
+            ><input type="checkbox" name="agree" /><span
+              ><a href="#privacy">プライバシーポリシー</a>に同意します<span class="req">必須</span></span
+            ></label
+          >
+          <p class="err" data-err="agree"></p>
+        </div>
+        <div><button class="btn btn-accent" type="submit">この内容で応募する</button></div>
+      </form>
+    </div>
+  </section>
+  <div class="back"><a class="btn btn-line" href="#recruit-terms">← 募集要項・待遇・福利厚生</a></div>
+</div>

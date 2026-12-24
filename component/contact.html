@@ -1,0 +1,85 @@
+<div class="page" data-nav="contact">
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="パンくずリスト">
+        <ol>
+          <li><a href="#home">トップページ</a></li>
+          <li><span aria-current="page">お問い合わせ</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Contact</p>
+      <h1>お問い合わせ</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Contact Form</p>
+      <h2 class="sec-title">お問い合わせフォーム</h2>
+      <p class="draft"><b>仮原稿</b>このフォームはデモで、実際には送信されません。</p>
+      <div class="grid g2">
+        <div>
+          <form class="form" data-form="contact" action="./contact/contact.php">
+            <div class="field">
+              <label for="topic">お問い合わせの種類</label>
+              <div class="sel">
+                <select id="topic" name="topic">
+                  <option>工事のご相談・お見積り</option>
+                  <option>採用について</option>
+                  <option>船舶・重機について</option>
+                  <option>その他</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-name-contact">お名前<span class="req">必須</span></label>
+              <input class="inp" id="f-name-contact" name="name" autocomplete="name" />
+              <p class="err" data-err="name"></p>
+            </div>
+            <div class="field">
+              <label for="f-mail-contact">メールアドレス<span class="req">必須</span></label>
+              <input
+                class="inp"
+                id="f-mail-contact"
+                name="mail"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+              />
+              <p class="err" data-err="mail"></p>
+            </div>
+            <div class="field">
+              <label for="f-tel-contact">電話番号</label>
+              <input
+                class="inp"
+                id="f-tel-contact"
+                name="tel"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+              />
+            </div>
+            <div class="field">
+              <label for="f-msg-contact">お問い合わせ内容</label>
+              <textarea class="inp" id="f-msg-contact" name="msg"></textarea>
+            </div>
+            <div>
+              <label class="check">
+                <input type="checkbox" name="agree" />
+                <span><a href="#privacy">プライバシーポリシー</a>に同意します<span class="req">必須</span></span>
+              </label>
+              <p class="err" data-err="agree"></p>
+            </div>
+            <div><button class="btn btn-accent" type="submit">この内容で送信する</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>採用に関するお問い合わせ</h3>
+          <p>採用に関するご相談・ご応募もこちらのフォームより受け付けております。募集条件などの詳細は採用関連情報ページをご覧ください。</p>
+          <a class="btn btn-accent" href="#recruit">採用関連情報を見る</a>
+          <p style="margin-top: 20px" class="muted"><a href="#privacy">プライバシーポリシー</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
