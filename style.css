@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;background:var(--surface);border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--hh)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
-.logo-mark{display:block;flex:none}.logo-mark img{height:58px;width:auto;display:block}
+.logo-mark{display:block;flex:none}.logo-mark img{height:50px;width:auto;display:block}
 .logo-name{font:900 1.35rem/1 var(--f-head);letter-spacing:.04em;white-space:nowrap}
 .logo-sub{display:block;font:500 .62rem/1 var(--f-mono);letter-spacing:.2em;color:var(--ink2);margin-top:4px}
 .nav{display:none}
@@ -249,21 +249,45 @@ select,.chip input,.check input{cursor:pointer}
    ========================================================================== */
 
 /* home: カルーセル */
-.carousel-sec{padding-top:32px}
+.carousel-sec{padding:0}
 .carousel{position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shadow);background:var(--surface);aspect-ratio:16/9}
 .carousel-track{display:flex;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .carousel-slide{flex:0 0 100%;width:100%;height:100%}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.carousel-overlay{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:flex-start;padding:24px 28px 52px;pointer-events:none}
-.carousel-overlay h1{color:#fff;font-weight:900;font-size:clamp(1.35rem,3.4vw,2.7rem);line-height:1.45;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.55);margin:0}
-.carousel-btn{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,37,64,.55);color:#fff;font-size:1.8rem;line-height:1;display:grid;place-items:center;transition:background .2s}
+.hero-carousel{width:100%;height:calc(100vh - var(--hh) - env(safe-area-inset-top,0px));height:calc(100svh - var(--hh) - env(safe-area-inset-top,0px));min-height:420px;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#0a2540}
+.hero-carousel .carousel-track{display:block;position:relative;width:100%;height:100%;transition:none}
+.hero-carousel .carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.hero-carousel .carousel-slide.is-active{opacity:1;z-index:1;pointer-events:auto}
+.carousel-overlay{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-start;padding:24px clamp(20px,5vw,56px) 36px;background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.22) 38%,transparent 65%);pointer-events:none}
+.carousel-overlay h1{color:#fff;font-weight:900;font-size:clamp(1.4rem,3.6vw,2.9rem);line-height:1.45;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.55);margin:0}
+.carousel-btn{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,37,64,.55);color:#fff;font-size:1.8rem;line-height:1;display:grid;place-items:center;transition:background .2s}
 .carousel-btn:hover{background:rgba(10,37,64,.82)}
 .carousel-btn.prev{left:14px}
 .carousel-btn.next{right:14px}
-.carousel-dots{position:absolute;left:50%;bottom:14px;z-index:2;transform:translateX(-50%);display:flex;gap:8px;padding:6px 10px;border-radius:99px;background:rgba(10,37,64,.38)}
+.carousel-dots{position:absolute;left:50%;bottom:20px;z-index:3;transform:translateX(-50%);display:flex;gap:8px;padding:6px 10px;border-radius:99px;background:rgba(10,37,64,.38)}
 .carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);transition:transform .2s,background .2s}
 .carousel-dots button[aria-selected="true"]{background:#fff;transform:scale(1.2)}
-@media(max-width:720px){.carousel{aspect-ratio:4/5}.carousel-overlay{padding:20px 20px 48px}.carousel-btn{width:38px;height:38px;font-size:1.5rem}}
+.carousel-seek{position:absolute;left:0;right:0;bottom:0;z-index:3;height:5px;background:rgba(255,255,255,.28);overflow:hidden}
+.carousel-seek-bar{display:block;width:100%;height:100%;background:#fff;transform-origin:left center;transform:scaleX(0)}
+.carousel-seek-bar.is-running{animation:carousel-seek var(--seek-dur,5000ms) linear forwards}
+@keyframes carousel-seek{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:720px){.carousel:not(.hero-carousel){aspect-ratio:4/5}.carousel-overlay{padding:20px 20px 56px}.carousel-btn{width:38px;height:38px;font-size:1.5rem}}
+
+/* home: サイトマップ */
+.sitemap-top,.sitemap-visual{margin-bottom:20px}
+.sitemap-card{padding:0;overflow:hidden}
+.sitemap-thumb{aspect-ratio:2/1;background:var(--surface2);border-bottom:1px solid var(--line);overflow:hidden}
+.sitemap-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.sitemap-card:hover .sitemap-thumb img{transform:scale(1.03)}
+.sitemap-body{padding:16px 18px}
+.sitemap-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sitemap-head h3{margin:0;font-size:1.1rem}
+.sitemap-head .more{margin:0;font-size:.86rem;white-space:nowrap;flex:none}
+.sitemap-body p{margin:8px 0 0;font-size:.88rem;color:var(--ink2);line-height:1.65}
+.sitemap-simple{display:grid;grid-template-columns:1fr;gap:12px}
+.sitemap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px}
+.sitemap-row h3{margin:0;font-size:1.08rem}
+.sitemap-row .more{margin:0;font-size:.86rem;white-space:nowrap;flex:none}
 
 /* home: ヒーロー・数値実績・保有船舶スペック */
 .hero{background:linear-gradient(150deg,var(--hero1),var(--hero2));color:var(--hero-ink);position:relative;overflow:hidden}

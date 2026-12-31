@@ -71,32 +71,53 @@ function initCarousels(){
   document.querySelectorAll('[data-carousel]').forEach(function(root){
     var track=root.querySelector('.carousel-track'),slides=root.querySelectorAll('.carousel-slide'),dotsBox=root.querySelector('.carousel-dots');
     if(!track||slides.length<2)return;
-    var i=0,n=slides.length,timer=null,sx=0;
-    dotsBox.innerHTML='';
-    var dots=[].map.call(slides,function(_,k){
-      var b=document.createElement('button');
-      b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',(k+1)+'枚目を表示');
-      b.addEventListener('click',function(){go(k);restart()});
-      dotsBox.appendChild(b);return b;
-    });
+    var i=0,n=slides.length,timer=null,sx=0,dur=5000;
+    var isFade=root.dataset.mode==='fade',seekBar=root.querySelector('.carousel-seek-bar');
+    if(seekBar)root.style.setProperty('--seek-dur',dur+'ms');
+    var dots=[];
+    if(dotsBox){
+      dotsBox.innerHTML='';
+      dots=[].map.call(slides,function(_,k){
+        var b=document.createElement('button');
+        b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',(k+1)+'枚目を表示');
+        b.addEventListener('click',function(){go(k);restart()});
+        dotsBox.appendChild(b);return b;
+      });
+    }
     var viewport=root.querySelector('.carousel-viewport');
+    function resetSeek(running){
+      if(!seekBar)return;
+      seekBar.classList.remove('is-running');
+      void seekBar.offsetWidth;
+      if(running&&!reduce&&root.dataset.autoplay!=='false')seekBar.classList.add('is-running');
+    }
     function go(next){
       i=(next+n)%n;
-      if(viewport){
+      if(isFade){
+        slides.forEach(function(s,k){s.classList.toggle('is-active',k===i)});
+      }else if(viewport){
         var max=Math.max(0,track.scrollWidth-viewport.clientWidth);
         track.style.transform='translateX(-'+Math.min(slides[i].offsetLeft,max)+'px)';
       }else{
         track.style.transform='translateX(-'+(i*100)+'%)';
       }
       dots.forEach(function(d,k){d.setAttribute('aria-selected',k===i?'true':'false')});
+      resetSeek(!!timer);
     }
-    function start(){if(reduce||root.dataset.autoplay==='false')return;timer=setInterval(function(){go(i+1)},5000);carouselTimers.push(timer)}
+    function start(){
+      if(reduce||root.dataset.autoplay==='false')return;
+      timer=setInterval(function(){go(i+1)},dur);
+      carouselTimers.push(timer);
+      resetSeek(true);
+    }
     function restart(){if(timer){clearInterval(timer);timer=null}start()}
     var prev=root.querySelector('.prev'),nextBtn=root.querySelector('.next');
     if(prev)prev.addEventListener('click',function(){go(i-1);restart()});
     if(nextBtn)nextBtn.addEventListener('click',function(){go(i+1);restart()});
-    root.addEventListener('mouseenter',function(){if(timer){clearInterval(timer);timer=null}});
-    root.addEventListener('mouseleave',function(){if(!timer)start()});
+    if(!isFade){
+      root.addEventListener('mouseenter',function(){if(timer){clearInterval(timer);timer=null;resetSeek(false)}});
+      root.addEventListener('mouseleave',function(){if(!timer)start()});
+    }
     root.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
     root.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}},{passive:true});
     go(0);start();
