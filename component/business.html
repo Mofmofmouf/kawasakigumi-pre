@@ -3,7 +3,7 @@
     <div class="wrap">
       <nav class="crumb" aria-label="パンくずリスト">
         <ol>
-          <li><a href="#home">ホーム</a></li>
+          <li><a href="#home">トップページ</a></li>
           <li><span aria-current="page">事業内容</span></li>
         </ol>
       </nav>
@@ -11,37 +11,193 @@
       <h1>事業内容</h1>
     </div>
   </section>
+
+  <!-- インタラクティブ事業マップ & 施工事例絞り込み -->
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Fields</p>
-      <h2 class="sec-title">2つの柱で、インフラを仕上げる。</h2>
-      <p class="draft"><b>仮原稿</b>事業カテゴリーは、実際の受注実績と事業範囲に合わせて確定してください。</p>
-      <div class="grid g2">
-        <div class="card">
-          <span class="num">A</span>
-          <h3>護岸工事　船舶・海洋土木</h3>
-          <p>港湾・海岸の護岸築造、浚渫、起重機船を使った構造物の据付など、海に面した工事を担当します。</p>
-          <ul>
-            <li>護岸の築造・改良・補修</li>
-            <li>浚渫工事（特許：浚渫支援システム）</li>
-            <li>起重機船・作業船による海上施工</li>
-          </ul>
+      <p class="eyebrow">Business Map</p>
+      <h2 class="sec-title">川﨑組の事業と施工事例</h2>
+      <p class="biz-lead">マップ上の各事業ボタン、または下のカテゴリから気になる分野を選ぶと、該当する事業紹介と施工事例を絞り込んでご覧いただけます。</p>
+
+      <div class="biz-app" data-biz-filter>
+        <!-- マップ＋ピンボタン（位置は --x / --y の%で調整可能） -->
+        <div class="biz-map">
+          <img src="./images/business.png" alt="川﨑組の事業エリアイメージ" />
+          <button class="biz-pin" type="button" data-biz-cat="senpaku" style="--x:14%;--y:64%">
+            <span class="pin-dot" aria-hidden="true"></span><span>船舶事業</span>
+          </button>
+          <button class="biz-pin" type="button" data-biz-cat="kaiyo" style="--x:20%;--y:86%">
+            <span class="pin-dot" aria-hidden="true"></span><span>海洋土木事業</span>
+          </button>
+          <button class="biz-pin" type="button" data-biz-cat="kasen" style="--x:38%;--y:66%">
+            <span class="pin-dot" aria-hidden="true"></span><span>河川・道路舗装事業</span>
+          </button>
+          <button class="biz-pin" type="button" data-biz-cat="gogan" style="--x:52%;--y:84%">
+            <span class="pin-dot" aria-hidden="true"></span><span>護岸事業</span>
+          </button>
+          <button class="biz-pin" type="button" data-biz-cat="doboku" style="--x:76%;--y:66%">
+            <span class="pin-dot" aria-hidden="true"></span><span>土木事業</span>
+          </button>
         </div>
-        <div class="card">
-          <span class="num">B</span>
-          <h3>土木工事　施工管理・現場運営</h3>
-          <p>
-            河川、道路、舗装、水道施設などの陸上工事。工程・品質・安全・原価をまとめ、現場運営を担います。
-          </p>
-          <ul>
-            <li>河川・道路・舗装工事</li>
-            <li>施工管理（工程・品質・安全・原価）</li>
-            <li>解体工事・水道施設工事</li>
-          </ul>
+
+        <!-- カテゴリ切り替えタブ（スマホでも押しやすい補助UI） -->
+        <div class="biz-tabs" role="tablist" aria-label="事業カテゴリで絞り込み">
+          <button class="biz-tab is-active" type="button" data-biz-cat="all" aria-selected="true">すべて</button>
+          <button class="biz-tab" type="button" data-biz-cat="gogan" aria-selected="false">護岸事業</button>
+          <button class="biz-tab" type="button" data-biz-cat="senpaku" aria-selected="false">船舶事業</button>
+          <button class="biz-tab" type="button" data-biz-cat="kaiyo" aria-selected="false">海洋土木事業</button>
+          <button class="biz-tab" type="button" data-biz-cat="doboku" aria-selected="false">土木事業</button>
+          <button class="biz-tab" type="button" data-biz-cat="kasen" aria-selected="false">河川・道路舗装事業</button>
+        </div>
+
+        <!-- 選択中カテゴリの軽い事業紹介 -->
+        <div class="card biz-intro" aria-live="polite">
+          <div class="biz-intro-panel is-active" data-biz-intro="all">
+            <h3>海から陸まで、地域の社会インフラを支えます</h3>
+            <p>港湾・護岸・浚渫などの海上工事から、高架橋・鉄道沿線・河川・道路舗装などの陸上土木工事まで幅広く手がけています。</p>
+          </div>
+          <div class="biz-intro-panel" data-biz-intro="gogan" hidden>
+            <h3>護岸事業</h3>
+            <p>港湾や海岸・河川沿いの護岸築造、嵩上、耐震補強、岸壁の改良・補修など、海と陸を守る構造物を施工します。</p>
+          </div>
+          <div class="biz-intro-panel" data-biz-intro="senpaku" hidden>
+            <h3>船舶事業</h3>
+            <p>300t吊全旋回式起重機船「第三十八浩鉄号」やICT施工対応型浚渫船「第58・第68大捨号」など自社保有船舶で、浚渫・海上撤去作業を担います。</p>
+            <a class="more" href="#vessels">保有船舶の詳細を見る →</a>
+          </div>
+          <div class="biz-intro-panel" data-biz-intro="kaiyo" hidden>
+            <h3>海洋土木事業</h3>
+            <p>桟橋の補修・築造、防舷材の取替、灯浮標の復旧など、港湾施設や海上構造物の維持・整備を行います。</p>
+            <a class="more" href="#vessels">保有船舶の詳細を見る →</a>
+          </div>
+          <div class="biz-intro-panel" data-biz-intro="doboku" hidden>
+            <h3>土木事業</h3>
+            <p>鉄道の連続立体交差や連絡橋・高架橋の耐震補強、工場・造船所内の基礎やクレーン道整備など、高度な施工管理で現場をまとめます。</p>
+          </div>
+          <div class="biz-intro-panel" data-biz-intro="kasen" hidden>
+            <h3>河川・道路舗装事業</h3>
+            <p>臨港道路や幹線道路の整備・舗装、河川改修、水路橋の撤去など、地域の暮らしと物流を支えるインフラを整備します。</p>
+          </div>
+        </div>
+
+        <!-- 絞り込み結果の件数表示 -->
+        <div class="biz-works-head">
+          <h3>施工事例一覧</h3>
+          <span class="muted" data-biz-count></span>
+        </div>
+
+        <!-- 施工事例カード一覧（data-cat で絞り込み） -->
+        <div class="grid biz-works" data-biz-list>
+          <!-- 護岸事業 -->
+          <article class="card biz-work-card" data-cat="gogan">
+            <div class="biz-work-meta"><span class="tag">護岸事業</span><span class="biz-year">2026</span></div>
+            <h4>関西国際空港2期島C3護岸（親水緑地エリア）護岸嵩上工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="gogan">
+            <div class="biz-work-meta"><span class="tag">護岸事業</span><span class="biz-year">2026</span></div>
+            <h4>住之江下水処理場雨水滞水池並びに住吉川耐震護岸（2工区）築造工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="gogan">
+            <div class="biz-work-meta"><span class="tag">護岸事業</span><span class="biz-year">2026</span></div>
+            <h4>名古屋港新土砂処分場埋立護岸基礎工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="gogan">
+            <div class="biz-work-meta"><span class="tag">護岸事業</span><span class="biz-year">2026</span></div>
+            <h4>港区安治川突堤北岸壁改良外1施設補修等工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="gogan">
+            <div class="biz-work-meta"><span class="tag">護岸事業</span><span class="biz-year">2026</span></div>
+            <h4>アムテック 第12号岸壁補強工事</h4>
+          </article>
+
+          <!-- 船舶事業 -->
+          <article class="card biz-work-card" data-cat="senpaku">
+            <div class="biz-work-meta"><span class="tag">船舶事業</span><span class="biz-year">2026</span></div>
+            <h4>神戸港各所浚渫工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="senpaku">
+            <div class="biz-work-meta"><span class="tag">船舶事業</span><span class="biz-year">2026</span></div>
+            <h4>加古川浚渫他工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="senpaku">
+            <div class="biz-work-meta"><span class="tag">船舶事業</span><span class="biz-year">2026</span></div>
+            <h4>神戸港第四防波堤撤去工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="senpaku">
+            <div class="biz-work-meta"><span class="tag">船舶事業</span><span class="biz-year">2025</span></div>
+            <h4>春木 沈船撤去工事</h4>
+          </article>
+
+          <!-- 海洋土木事業 -->
+          <article class="card biz-work-card" data-cat="kaiyo">
+            <div class="biz-work-meta"><span class="tag">海洋土木事業</span><span class="biz-year">2026</span></div>
+            <h4>三井化学桟橋補修工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kaiyo">
+            <div class="biz-work-meta"><span class="tag">海洋土木事業</span><span class="biz-year">2026</span></div>
+            <h4>エネオス堺製油所 内航桟橋補修工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kaiyo">
+            <div class="biz-work-meta"><span class="tag">海洋土木事業</span><span class="biz-year">2026</span></div>
+            <h4>C4防舷材取替工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kaiyo">
+            <div class="biz-work-meta"><span class="tag">海洋土木事業</span><span class="biz-year">2026</span></div>
+            <h4>国指定浜甲子園鳥獣保護区 灯浮標復旧工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kaiyo">
+            <div class="biz-work-meta"><span class="tag">海洋土木事業</span><span class="biz-year">2026</span></div>
+            <h4>神戸港PI整備工事</h4>
+          </article>
+
+          <!-- 土木事業 -->
+          <article class="card biz-work-card" data-cat="doboku">
+            <div class="biz-work-meta"><span class="tag">土木事業</span><span class="biz-year">2026</span></div>
+            <h4>南海本線（堺市）連続立体交差事業に伴う土木関係工事（第3工区）</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="doboku">
+            <div class="biz-work-meta"><span class="tag">土木事業</span><span class="biz-year">2026</span></div>
+            <h4>空港線 泉佐野駅〜りんくうタウン駅間 DP12 高架橋耐震補強工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="doboku">
+            <div class="biz-work-meta"><span class="tag">土木事業</span><span class="biz-year">2026</span></div>
+            <h4>関西空港連絡橋耐震補強工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="doboku">
+            <div class="biz-work-meta"><span class="tag">土木事業</span><span class="biz-year">2026</span></div>
+            <h4>新来島サノヤス造船クレーン道整備工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="doboku">
+            <div class="biz-work-meta"><span class="tag">土木事業</span><span class="biz-year">2026</span></div>
+            <h4>なにわ筋線 試掘工</h4>
+          </article>
+
+          <!-- 河川・道路舗装事業 -->
+          <article class="card biz-work-card" data-cat="kasen">
+            <div class="biz-work-meta"><span class="tag">河川・道路舗装事業</span><span class="biz-year">2025</span></div>
+            <h4>臨港道路工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kasen">
+            <div class="biz-work-meta"><span class="tag">河川・道路舗装事業</span><span class="biz-year">2025</span></div>
+            <h4>和港線工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kasen">
+            <div class="biz-work-meta"><span class="tag">河川・道路舗装事業</span><span class="biz-year">2025</span></div>
+            <h4>土入川 河川工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kasen">
+            <div class="biz-work-meta"><span class="tag">河川・道路舗装事業</span><span class="biz-year">2025</span></div>
+            <h4>神崎川 河川工事</h4>
+          </article>
+          <article class="card biz-work-card" data-cat="kasen">
+            <div class="biz-work-meta"><span class="tag">河川・道路舗装事業</span><span class="biz-year">2026</span></div>
+            <h4>水路橋撤去工</h4>
+          </article>
         </div>
       </div>
     </div>
   </section>
+
   <section class="section alt">
     <div class="wrap">
       <p class="eyebrow">Licenses</p>
