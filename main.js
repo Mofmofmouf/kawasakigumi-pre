@@ -47,6 +47,7 @@ function show(r,html){
   setNav();setMenu(false);
   window.scrollTo({top:0,behavior:'instant'});
   if($('#wgrid'))filterWorks('all');
+  initBizFilter();
   initCarousels();
   enhance(r);
 }
@@ -121,6 +122,43 @@ function initCarousels(){
     root.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
     root.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}},{passive:true});
     go(0);start();
+  });
+}
+
+/* ---------- 事業マップ・施工事例絞り込み ---------- */
+function initBizFilter(){
+  document.querySelectorAll('[data-biz-filter]').forEach(function(root){
+    var pins=root.querySelectorAll('.biz-pin[data-biz-cat]');
+    var tabs=root.querySelectorAll('.biz-tab[data-biz-cat]');
+    var intros=root.querySelectorAll('[data-biz-intro]');
+    var cards=root.querySelectorAll('[data-biz-list] .biz-work-card');
+    var countEl=root.querySelector('[data-biz-count]');
+    function apply(cat){
+      var n=0;
+      cards.forEach(function(c){
+        var show=cat==='all'||c.dataset.cat===cat;
+        c.hidden=!show;
+        if(show)n++;
+      });
+      pins.forEach(function(p){p.classList.toggle('is-active',p.dataset.bizCat===cat)});
+      tabs.forEach(function(t){
+        var active=t.dataset.bizCat===cat;
+        t.classList.toggle('is-active',active);
+        t.setAttribute('aria-selected',active?'true':'false');
+      });
+      intros.forEach(function(box){box.hidden=box.dataset.bizIntro!==cat});
+      if(countEl)countEl.textContent=n+'件を表示';
+    }
+    pins.forEach(function(p){
+      p.addEventListener('click',function(){
+        var next=p.classList.contains('is-active')?'all':p.dataset.bizCat;
+        apply(next);
+      });
+    });
+    tabs.forEach(function(t){
+      t.addEventListener('click',function(){apply(t.dataset.bizCat)});
+    });
+    apply('all');
   });
 }
 
