@@ -336,11 +336,24 @@ select,.chip input,.check input{cursor:pointer}
 @media (max-width:860px){.hero{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 55%,rgba(255,255,255,.12) 100%),var(--seaimg) center 60%/cover no-repeat}.hero .wrap{min-height:0}.spec{justify-self:stretch;max-width:none}}
 
 /* ==========================================================================
+   philosophy（会社理念）
+   ========================================================================== */
+.phil-list{max-width:780px;margin:0;display:grid;gap:44px}
+.phil-row{padding:0}
+.phil-title{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:900;letter-spacing:.04em;color:var(--ink);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative}
+.phil-title::after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:3px;border-radius:99px}
+.phil-row.r1 .phil-title::after{background:#f97316}
+.phil-row.r2 .phil-title::after{background:#84cc16}
+.phil-row.r3 .phil-title::after{background:#f472b6}
+.phil-text{margin:0;font-size:1rem;line-height:2.05;color:var(--ink)}
+@media(max-width:640px){.phil-list{gap:34px}.phil-text{font-size:.95rem;line-height:1.95}}
+
+/* ==========================================================================
    business（事業内容）
    ========================================================================== */
 .biz-lead{text-align:center;max-width:60ch;margin:0 auto 24px;color:var(--ink2);font-size:.95rem}
-.biz-map{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
-.biz-map img{display:block;width:100%;height:auto}
+.biz-map{position:relative;aspect-ratio:2048/1024;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.biz-map img{display:block;width:100%;height:100%;object-fit:cover}
 .biz-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--brand);background:rgba(255,255,255,.92);color:var(--ink);font:700 .86rem/1.2 var(--f-head);white-space:nowrap;box-shadow:0 4px 16px rgba(10,37,64,.22);transition:transform .2s,background .2s,color .2s,border-color .2s}
 .biz-pin .pin-dot{width:8px;height:8px;border-radius:50%;background:var(--fresh);flex:none}
 .biz-pin:hover{transform:translate(-50%,-50%) scale(1.06);background:var(--brand);color:#fff}
